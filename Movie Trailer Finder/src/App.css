@@ -1,0 +1,346 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.app-wrapper {
+  width: 100%;
+  max-width: 1000px;
+  padding: 20px 15px;
+  display: flex;
+  justify-content: center;
+}
+
+.main {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+}
+
+h1 {
+  margin-bottom: 0.3rem;
+  color: #fff;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.subtitle {
+  color: #a0a0b8;
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Video container */
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin-top: 1.5rem;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.video-container iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 13px;
+  display: block;
+}
+
+/* Loading */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 3rem;
+  gap: 1rem;
+}
+
+.loading-text {
+  color: #a0a0b8;
+  font-size: 1.1rem;
+}
+
+/* No trailer found */
+.no-trailer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rem;
+  padding: 40px 30px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+}
+
+.no-trailer-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.no-trailer p {
+  color: #e0e0e0;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  margin-bottom: 0.5rem;
+}
+
+.no-trailer-hint {
+  color: #a0a0b8 !important;
+  font-size: 0.9rem !important;
+}
+
+/* Input Bar Styling */
+.vidMain {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vidMain .form-floating {
+  flex: 1;
+  min-width: 200px;
+}
+
+.vidMain .form-floating input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  height: 55px;
+}
+
+.vidMain .form-floating input:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #6c63ff;
+  box-shadow: 0 0 15px rgba(108, 99, 255, 0.3);
+  color: #fff;
+}
+
+.vidMain .form-floating input::placeholder {
+  color: transparent;
+}
+
+.vidMain .form-floating label {
+  color: #a0a0b8;
+  padding-left: 5px;
+}
+
+.vidMain .form-floating input:focus ~ label,
+.vidMain .form-floating input:not(:placeholder-shown) ~ label {
+  color: #6c63ff;
+  opacity: 0.9;
+}
+
+.vidMain .btn-dark {
+  background: linear-gradient(135deg, #6c63ff, #4a42e8);
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  font-size: 1rem;
+  cursor: pointer;
+  height: 55px;
+  box-shadow: 0 5px 20px rgba(108, 99, 255, 0.3);
+  color: #fff;
+}
+
+.vidMain .btn-dark:hover {
+  background: linear-gradient(135deg, #7b75ff, #5a52f8);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(108, 99, 255, 0.5);
+}
+
+.vidMain .btn-dark:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(108, 99, 255, 0.3);
+}
+
+.btn{
+  margin-bottom: 17px;
+}
+/* ========== RESPONSIVE DESIGN ========== */
+
+@media screen and (max-width: 768px) {
+  .app-wrapper {
+    padding: 15px 10px;
+  }
+
+  .main {
+    margin-top: 0.5rem;
+  }
+
+  .vidMain {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .vidMain .form-floating {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .vidMain .btn-dark {
+    width: 100%;
+    height: 48px;
+    margin-top: 5px;
+  }
+
+  .video-container {
+    margin-top: 1.5rem;
+    border-radius: 12px;
+  }
+
+  .no-trailer {
+    padding: 30px 20px;
+    width: 95%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .app-wrapper {
+    padding: 10px 5px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.8rem;
+  }
+
+  .vidMain .form-floating input {
+    height: 48px;
+    font-size: 0.9rem;
+  }
+
+  .vidMain .form-floating label {
+    font-size: 0.85rem;
+  }
+
+  .vidMain .btn-dark {
+    height: 44px;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  .video-container {
+    margin-top: 1rem;
+    border-radius: 10px;
+  }
+
+  .no-trailer {
+    padding: 25px 15px;
+    width: 98%;
+  }
+
+  .no-trailer-icon {
+    font-size: 2.5rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .video-container {
+    max-width: 850px;
+  }
+
+  .vidMain {
+    max-width: 700px;
+    gap: 15px;
+  }
+}
+
+/* Video note */
+.video-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 15px 20px;
+  background: rgba(255, 200, 0, 0.1);
+  border: 1px solid rgba(255, 200, 0, 0.3);
+  border-radius: 12px;
+  text-align: center;
+  width: 90%;
+  max-width: 600px;
+  gap: 8px;
+}
+
+.video-note p {
+  color: #ffc107;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.btn-alternate {
+  background: linear-gradient(135deg, #ff0000, #cc0000);
+  border: none;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+}
+
+.btn-alternate:hover {
+  background: linear-gradient(135deg, #ff3333, #e60000);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+}
+
+.btn-alternate:active {
+  transform: translateY(0);
+}
+
+@media screen and (max-width: 480px) {
+  .video-note {
+    padding: 12px 15px;
+    width: 95%;
+  }
+
+  .video-note p {
+    font-size: 0.8rem;
+  }
+
+  .btn-alternate {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+  }
+}
